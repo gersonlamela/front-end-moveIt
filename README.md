@@ -1,59 +1,122 @@
-# AuthPage
+# MoveIt — Frontend Authentication System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.6.
+![App Screenshot](./screenshots/Login.jpg)
 
-## Development server
+## 📋 Overview
 
-To start a local development server, run:
+**MoveIt Frontend** is a modern authentication system built with **Angular**, **TypeScript**, and **SCSS**.  
+It provides a clean and responsive interface for user login, registration, and session management, integrating seamlessly with the MoveIt Authentication API.
+
+This project was designed to demonstrate modular architecture, reusable UI components, and secure session handling using JWT tokens.
+
+---
+
+## 🧠 Features
+
+- 🔐 Secure authentication with JWT
+- 🧾 Login & Sign-Up forms with validation
+- 🚫 AuthGuard to protect private routes
+- 💾 Session management using `sessionStorage`
+- 💡 Fully responsive layout (desktop & mobile)
+- 🎨 Clean UI built with SCSS and custom variables
+
+---
+
+## 🛠️ Technologies
+
+| Category  | Stack                                       |
+| --------- | ------------------------------------------- |
+| Framework | Angular 18+                                 |
+| Language  | TypeScript                                  |
+| Styling   | SCSS (with variables and responsive mixins) |
+| Routing   | Angular Router                              |
+| Auth      | JWT-based API integration                   |
+| State     | Session Storage                             |
+
+---
+
+## ⚙️ Installation & Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/gersonlamela/front-end-moveIt.git
+cd front-end-moveIt
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Then open [http://localhost:4200](http://localhost:4200) in your browser.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🔄 Folder Structure
 
-```bash
-ng generate component component-name
+```
+src/
+ ├── app/
+ │   ├── pages/
+ │   │   ├── login/
+ │   │   ├── signup/
+ │   │   └── user/
+ │   ├── services/
+ │   │   └── auth-guard.ts
+ │   ├── components/
+ │   └── app.routes.ts
+ ├── styles/
+ │   └── variables.scss
+ ├── assets/
+ └── main.ts
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
+## 🔒 Authentication Flow
+
+1. **User logs in** using email and password.
+2. **API returns a JWT token**, which is stored in `sessionStorage`.
+3. **AuthGuard** validates token before granting access to protected routes.
+4. If the token is invalid or missing, the user is redirected to `/login`.
+
+---
+
+## 🧩 Responsive Design
+
+- The layout automatically adapts for mobile devices.
+- On screens smaller than 950px, only the login/register form is displayed for a clean mobile experience.
+
+---
+
+## 📸 Screenshots
+
+Add your screenshots here (recommended: login page, signup, authenticated user view).
+
+```markdown
+![Login Page](./screenshots/Login.jpg)
+![Signup View](./screenshots/Signup.jpg)
 ```
 
-## Building
+---
 
-To build the project run:
+## 🧑‍💻 Author
 
-```bash
-ng build
-```
+**Gerson Lamela**  
+Full-Stack Developer | [LinkedIn](https://linkedin.com/in/gersonlamela)  
+FrontEnd: [MoveIt Frontend](https://github.com/gersonlamela/front-end-moveIt)
+Backend: [MoveIt Backend](https://github.com/gersonlamela/Back-end-moveIt)
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## 🪪 License
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+This project is licensed under the **MIT License** — feel free to use and adapt it.

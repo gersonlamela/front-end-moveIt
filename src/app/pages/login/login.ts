@@ -6,6 +6,11 @@ import { Router } from '@angular/router';
 import { LoginService } from '../../services/login';
 import { ToastService } from 'ngx-toastr-notifier';
 
+interface LoginForm {
+  email: FormControl;
+  password: FormControl;
+}
+
 @Component({
   selector: 'app-login',
   imports: [DefaultLoginLayout, ReactiveFormsModule, PrimaryInput],
@@ -14,7 +19,7 @@ import { ToastService } from 'ngx-toastr-notifier';
   styleUrls: ['./login.scss'],
 })
 export class Login {
-  loginForm!: FormGroup;
+  loginForm!: FormGroup<LoginForm>;
   constructor(
     private router: Router,
     private toastService: ToastService,
@@ -28,7 +33,7 @@ export class Login {
 
   submit() {
     this.loginService.login(this.loginForm.value.email, this.loginForm.value.password).subscribe({
-      next: () => this.toastService.success('Login feito coom sucesso!'),
+      next: () => this.toastService.success('Login feito com sucesso!'),
       error: (e) => this.toastService.error('Tenta novamente'),
     });
   }
